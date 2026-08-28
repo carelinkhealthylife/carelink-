@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CARELINK - Sahabat Kesehatanmu</title>
+
+    <style>
+
+        /* =========================
+           GOOGLE FONT
+        ========================= */
+
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap');
+
+
+        /* =========================
+           WARNA UTAMA
+        ========================= */
+
+        :root {
+            --primary: #5b5ce2;
+            --primary-dark: #4142b5;
+
+            --pharmacy: #ff6b81;
+            --pharmacy-light: #ffe4e9;
+
+            --mind: #a66cff;
+            --mind-light: #f0e5ff;
+
+            --body: #38a9f5;
+            --body-light: #e1f4ff;
+
+            --green: #4ecb71;
+            --green-light: #dcf8e5;
+
+            --yellow: #ffbd59;
+            --dark: #263238;
+
+            --bg: #f5f7ff;
+            --white: #ffffff;
+            --text-light: #70758c;
+
+            --shadow: 0 10px 30px rgba(80, 86, 180, 0.12);
+        }
+
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background:
+                radial-gradient(circle at top left, #e9e5ff, transparent 30%),
+                radial-gradient(circle at bottom right, #dff3ff, transparent 30%),
+                var(--bg);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            background:
+                linear-gradient(
+                    135deg,
+                    #5b5ce2,
+                    #7b6df3,
+                    #a66cff
+                );
+
+            color: white;
+            padding: 35px 20px 85px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before,
+        header::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+
+        header::before {
+            width: 250px;
+            height: 250px;
+            top: -100px;
+            left: -70px;
+        }
+
+        header::after {
+            width: 350px;
+            height: 350px;
+            right: -150px;
+            bottom: -200px;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            max-width: 1100px;
+            margin: auto;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .logo span {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 12px;
+        }
+
+        .tagline {
+            text-align: center;
+            margin-top: 45px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tagline h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.7rem);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .tagline p {
+            max-width: 600px;
+            margin: auto;
+            font-size: 1.05rem;
+            opacity: 0.9;
+        }
+
+
+        /* =========================
+           MENU NAVIGATION
+        ========================= */
+
+        nav {
+            max-width: 1000px;
+            margin: -35px auto 25px;
+
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(15px);
+
+            padding: 12px;
+            border-radius: 22px;
+
+            box-shadow: var(--shadow);
+
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+
+        nav button {
+            border: none;
+            padding: 12px 10px;
+
+            border-radius: 15px;
+            cursor: pointer;
+
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 0.9rem;
+
+            background: transparent;
+            color: var(--dark);
+
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-home:hover {
+            background: #ececff;
+            color: var(--primary);
+        }
+
+        .btn-aptek:hover {
+            background: var(--pharmacy-light);
+            color: var(--pharmacy);
+        }
+
+        .btn-psiko:hover {
+            background: var(--mind-light);
+            color: var(--mind);
+        }
+
+        .btn-perawat:hover {
+            background: var(--body-light);
+            color: var(--body);
+        }
+
+        .btn-score:hover {
+            background: var(--green-light);
+            color: var(--green);
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 10px 20px 60px;
+        }
+
+        .section {
+            display: none;
+
+            animation: muncul 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes muncul {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =========================
+           HERO HOME
+        ========================= */
+
+        .home-box {
+            background: white;
+            border-radius: 28px;
+            padding: 35px;
+
+            box-shadow: var(--shadow);
+        }
+
+        .home-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .home-title h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .home-title p {
+            color: var(--text-light);
+            margin-top: 8px;
+        }
+
+        .profession-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .profession-card {
+            padding: 25px;
+            border-radius: 22px;
+
+            cursor: pointer;
+
+            transition: 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profession-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .profession-card .icon {
+            width: 65px;
+            height: 65px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 2rem;
+            background: white;
+
+            border-radius: 18px;
+
+            margin-bottom: 18px;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .profession-card h3 {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 8px;
+        }
+
+        .profession-card p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .aptek-card {
+            background: linear-gradient(135deg, #ffe3e8, #fff6f8);
+            color: #9c3650;
+        }
+
+        .psiko-card {
+            background: linear-gradient(135deg, #eee3ff, #faf6ff);
+            color: #7545a8;
+        }
+
+        .perawat-card {
+            background: linear-gradient(135deg, #ddf3ff, #f4fbff);
+            color: #2878ad;
+        }
+
+
+        /* =========================
+           SECTION HEADER
+        ========================= */
+
+        .section-header {
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .card {
+            background: var(--white);
+
+            border-radius: 22px;
+
+            padding: 24px;
+
+            margin-bottom: 18px;
+
+            box-shadow: var(--shadow);
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================
+           INPUT
+        ========================= */
+
+        input,
+        select,
+        textarea {
+
+            width: 100%;
+
+            border: 2px solid #edf0f6;
+
+            background: #fafbff;
+
+            border-radius: 14px;
+
+            padding: 13px 15px;
+
+            font-family: 'Nunito', sans-serif;
+
+            font-size: 0.95rem;
+
+            margin-top: 8px;
+
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+
+            outline: none;
+
+            border-color: var(--primary);
+
+            background: white;
+
+            box-shadow: 0 0 0 4px rgba(91,92,226,0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        label {
+            display: block;
+            font-weight: 800;
+            margin-top: 12px;
+        }
+
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .submit-btn {
+
+            border: none;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    #7b6df3
+                );
+
+            color: white;
+
+            padding: 13px 22px;
+
+            border-radius: 14px;
+
+            margin-top: 12px;
+
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            box-shadow: 0 8px 18px rgba(91,92,226,0.25);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(91,92,226,0.35);
+        }
+
+
+        /* =========================
+           APOTEKER
+        ========================= */
+
+        .obat-item {
+
+            border-radius: 18px;
+
+            padding: 18px;
+
+            margin-top: 15px;
+
+            background: linear-gradient(
+                135deg,
+                #fff5f6,
+                white
+            );
+
+            border-left: 5px solid var(--pharmacy);
+
+            box-shadow: 0 5px 15px rgba(255,107,129,0.1);
+        }
+
+        .badge {
+
+            display: inline-block;
+
+            background: var(--pharmacy-light);
+
+            color: var(--pharmacy);
+
+            padding: 6px 10px;
+
+            border-radius: 10px;
+
+            font-size: 0.85rem;
+
+            font-weight: 800;
+
+            margin: 8px 0;
+        }
+
+        .alert-warning {
+
+            background: linear-gradient(
+                135deg,
+                #fff4d7,
+                #fffaf0
+            );
+
+            border-left: 5px solid var(--yellow);
+
+            color: #805c19;
+
+            padding: 18px;
+
+            border-radius: 16px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           MOOD
+        ========================= */
+
+        .mood-options {
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 10px;
+        }
+
+        .mood-btn {
+
+            border: 2px solid transparent;
+
+            background: #f7f7fb;
+
+            border-radius: 16px;
+
+            padding: 15px 8px;
+
+            cursor: pointer;
+
+            font-size: 1.6rem;
+
+            transition: 0.3s;
+        }
+
+        .mood-btn span {
+
+            display: block;
+
+            font-size: 0.75rem;
+
+            font-family: 'Nunito', sans-serif;
+
+            margin-top: 5px;
+
+            font-weight: 700;
+
+            color: var(--text-light);
+        }
+
+        .mood-btn:hover,
+        .mood-btn.selected {
+
+            background: var(--mind-light);
+
+            border-color: var(--mind);
+
+            transform: translateY(-4px);
+        }
+
+        .curhat-box {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f6eeff,
+                    #ffffff
+                );
+        }
+
+        .save-message {
+
+            display: none;
+
+            margin-top: 12px;
+
+            background: var(--green-light);
+
+            color: #278344;
+
+            padding: 12px;
+
+            border-radius: 12px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================
+           PERAWAT
+        ========================= */
+
+        .health-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 15px;
+        }
+
+        .health-input {
+
+            background: white;
+
+            padding: 18px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+        }
+
+        .health-input .health-icon {
+
+            font-size: 1.8rem;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================
+           DAILY SCORE
+        ========================= */
+
+        .score-hero {
+
+            text-align: center;
+
+            padding: 35px;
+
+            border-radius: 25px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #42c96d,
+                    #63d98a
+                );
+
+            margin-bottom: 20px;
+        }
+
+        .score-hero h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+        }
+
+        .score-circle {
+
+            width: 160px;
+            height: 160px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            color: var(--green);
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            flex-direction: column;
+
+            margin: 25px auto 0;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .score-circle span {
+
+            font-size: 3rem;
+
+            font-family: 'Poppins', sans-serif;
+
+            font-weight: 800;
+        }
+
+        .score-circle small {
+
+            color: var(--text-light);
+
+            font-weight: 700;
+        }
+
+        .progress-bar {
+
+            width: 100%;
+
+            height: 14px;
+
+            background: #edf1ef;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            margin: 20px 0;
+        }
+
+        .progress {
+
+            height: 100%;
+
+            width: 0%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #4ecb71,
+                    #8be8a5
+                );
+
+            border-radius: 20px;
+
+            transition: width 1s ease;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            text-align: center;
+
+            color: var(--text-light);
+
+            padding: 25px 15px;
+
+            font-size: 0.9rem;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            nav {
+                grid-template-columns: repeat(2, 1fr);
+                margin: -30px 15px 25px;
+            }
+
+            .profession-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mood-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            header {
+                padding-bottom: 70px;
+            }
+
+            .tagline h1 {
+                font-size: 2rem;
+            }
+
+            .health-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 10px 15px 40px;
+            }
+
+            .home-box,
+            .card {
+                padding: 20px;
+            }
+
+            nav {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+    <div class="navbar">
+
+        <div class="logo">
+            <span>🌐 CARELINK</span>
+        </div>
+
+        <div>
+            💙 Sahabat Sehatmu
+        </div>
+
+    </div>
+
+
+    <div class="tagline">
+
+        <h1>
+            Satu Tempat untuk
+            <br>
+            Pikiran, Tubuh, dan Kesehatanmu
+        </h1>
+
+        <p>
+            CARELINK menghubungkan edukasi dari Apoteker,
+            Psikolog, dan Perawat dalam satu website sederhana
+            yang mudah digunakan.
+        </p>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <button class="btn-home"
+        onclick="showSection('home')">
+        🏠 Beranda
+    </button>
+
+    <button class="btn-aptek"
+        onclick="showSection('apothecary')">
+        💊 Apoteker
+    </button>
+
+    <button class="btn-psiko"
+        onclick="showSection('psychology')">
+        🧠 Curhat
+    </button>
+
+    <button class="btn-perawat"
+        onclick="showSection('nursing')">
+        🩺 Perawat
+    </button>
+
+    <button class="btn-score"
+        onclick="showSection('summary')">
+        📊 Health Score
+    </button>
+
+</nav>
+
+
+
+<div class="container">
+
+
+    <!-- =========================
+         BERANDA
+    ========================= -->
+
+    <section
+        id="home"
+        class="section active"
+    >
+
+        <div class="home-box">
+
+            <div class="home-title">
+
+                <h2>
+                    ✨ Kenali CARELINK
+                </h2>
+
+                <p>
+                    Pilih layanan yang kamu butuhkan hari ini
+                </p>
+
+            </div>
+
+
+            <div class="profession-grid">
+
+
+                <div
+                    class="profession-card aptek-card"
+                    onclick="showSection('apothecary')"
+                >
+
+                    <div class="icon">
+                        💊
+                    </div>
+
+                    <h3>
+                        Medicine Care
+                    </h3>
+
+                    <p>
+                        Cari informasi umum mengenai
+                        keluhan ringan dan pengingat
+                        penggunaan obat.
+                    </p>
+
+                </div>
+
+
+
+                <div
+                    class="profession-card psiko-card"
+                    onclick="showSection('psychology')"
+                >
+
+                    <div class="icon">
+                        🧠
+                    </div>
+
+                    <h3>
+                        Mind Care
+                    </h3>
+
+                    <p>
+                        Kenali suasana hatimu dan
+                        gunakan ruang ini untuk
+                        menuliskan apa yang kamu rasakan.
+                    </p>
+
+                </div>
+
+
+
+                <div
+                    class="profession-card perawat-card"
+                    onclick="showSection('nursing')"
+                >
+
+                    <div class="icon">
+                        🩺
+                    </div>
+
+                    <h3>
+                        Body Care
+                    </h3>
+
+                    <p>
+                        Catat kondisi fisik sederhana
+                        s
